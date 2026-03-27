@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maquinco Tuxtla | Calidad y Potencia</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        html { scroll-behavior: smooth; }
+        .nav-principal {
+            background: #000000;
+            border-bottom: 1px solid #333;
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 2000;
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        .enlaces-nav { display: flex; gap: 25px; align-items: center; }
+        .link-nav {
+            text-decoration: none;
+            color: #ff6600 !important;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            transition: 0.3s;
+        }
+        .link-nav:hover { color: #ffffff !important; }
+        .busqueda-mini { position: relative; display: flex; align-items: center; }
+        .busqueda-mini i { position: absolute; left: 12px; color: #ff6600; pointer-events: none; }
+        .busqueda-mini input {
+            padding: 8px 15px 8px 35px;
+            border-radius: 20px;
+            border: 1px solid #444;
+            background: #1a1a1a;
+            color: white;
+            outline: none;
+        }
+        .carrito-badge {
+            background: #ff6600;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 5px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: 0.2s;
+        }
+        .carrito-badge:hover { background: #e55a00; }
+        .btn-whatsapp {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #25d366; color: white; padding: 15px 25px;
+            border-radius: 50px; text-decoration: none; font-weight: bold;
+            display: flex; align-items: center; gap: 10px; z-index: 3000;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3); transition: 0.3s;
+        }
+        .grid-gestion-maquinco {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px; margin-top: 40px;
+        }
+        .full-width { width: 100%; border: none; cursor: pointer; }
+        .btn-added { background: #25d366 !important; color: white !important; }
+        .input-gestion {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 5px;
+            outline: none;
+        }
+        .input-gestion:focus { border-color: #ff6600; }
+        .card-producto img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 8px 8px 0 0;
+            display: block;
+        }
+
+        /* ── MODAL CARRITO ── */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.75);
+            z-index: 9000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-overlay.activo { display: flex; }
+        .modal-carrito {
+            background: #111;
+            border: 1px solid #ff6600;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 550px;
+            max-height: 80vh;
+            overflow-y: auto;
+            padding: 30px;
+            position: relative;
+        }
+        .modal-carrito h2 {
+            color: #ff6600;
+            margin: 0 0 20px;
+            font-size: 1.3rem;
+        }
+        .modal-cerrar {
+            position: absolute;
+            top: 15px; right: 20px;
+            background: none;
+            border: none;
+            color: #ff6600;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+        .item-carrito {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 12px 0;
+            border-bottom: 1px solid #222;
+        }
+        .item-carrito img {
+            width: 70px;
+            height: 55px;
+            object-fit: cover;
+            border-radius: 6px;
+            flex-shrink: 0;
+        }
+        .item-carrito .item-info { flex: 1; }
+        .item-carrito .item-info h4 { color: white; margin: 0 0 4px; font-size: 0.95rem; }
+        .item-carrito .item-info p  { color: #888; margin: 0; font-size: 0.8rem; }
+        .item-carrito .btn-eliminar {
+            background: none;
+            border: 1px solid #555;
+            color: #ff4444;
+            border-radius: 5px;
+            padding: 5px 10px;
+            cursor: pointer;
+            font-size: 0.8rem;
+            transition: 0.2s;
+        }
+        .item-carrito .btn-eliminar:hover { background: #ff4444; color: white; }
+        .carrito-vacio {
+            text-align: center;
+            color: #555;
+            padding: 40px 0;
+            font-size: 1rem;
+        }
+        .carrito-vacio i { font-size: 3rem; color: #333; display: block; margin-bottom: 10px; }
+        .btn-cotizar {
+            width: 100%;
+            margin-top: 20px;
+            padding: 14px;
+            background: #ff6600;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-cotizar:hover { background: #e55a00; }
+        .btn-vaciar {
+            width: 100%;
+            margin-top: 10px;
+            padding: 10px;
+            background: transparent;
+            color: #888;
+            border: 1px solid #333;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+        .btn-vaciar:hover { color: #ff4444; border-color: #ff4444; }
+    </style>
+</head>
+<body>
+
+    <nav class="nav-principal">
+        <div class="nav-container">
+            <div class="logo">
+                <h2 style="color: #ff6600; margin:0; font-size: 1.5rem;">MAQUINCO</h2>
+            </div>
+            <div class="enlaces-nav">
+                <a href="#venta" class="link-nav">Venta</a>
+                <a href="#renta" class="link-nav">Renta</a>
+                <a href="#ubicacion" class="link-nav">Ubicación</a>
+                <a href="dashboard.html" class="link-nav" style="color: #888 !important; font-size: 0.75rem;">
+                    <i class="fas fa-lock"></i> Admin
+                </a>
+            </div>
+            <div class="acciones-nav" style="display: flex; gap: 15px; align-items: center;">
+                <div class="busqueda-mini">
+                    <i class="fas fa-search"></i>
+                    <input type="text" class="input-busqueda" placeholder="Buscar equipo...">
+                </div>
+                <div class="carrito-badge" id="btn-ver-carrito">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count">0</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="modal-overlay" id="modal-carrito">
+        <div class="modal-carrito">
+            <button class="modal-cerrar" id="cerrar-modal"><i class="fas fa-times"></i></button>
+            <h2><i class="fas fa-shopping-cart"></i> Mi Carrito</h2>
+            <div id="lista-carrito"></div>
+            <div id="acciones-carrito" style="display:none;">
+                <button class="btn-cotizar" id="btn-cotizar">
+                    <i class="fab fa-whatsapp"></i> Solicitar Cotización por WhatsApp
+                </button>
+                <button class="btn-vaciar" id="btn-vaciar">Vaciar carrito</button>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-content">
+            <h1>MAQUINCO</h1>
+            <div class="linea-gradiente"></div>
+            <p>Líderes en Maquinaria para Construcción en Tuxtla Gutiérrez</p>
+            <a href="#venta" class="btn-principal">Explorar Inventario</a>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="calidad-seccion fondo-difuminado">
+            <div class="calidad-header">
+                <h2>Potencia y Calidad</h2>
+                <p>Equipos con estándares estrictos de mantenimiento.</p>
+            </div>
+            <div class="calidad-grid">
+                <div class="calidad-item">
+                    <i class="fas fa-check-circle icono-naranja"></i>
+                    <h4>Certificado</h4>
+                    <p>Mantenimiento técnico riguroso.</p>
+                </div>
+                <div class="calidad-item">
+                    <i class="fas fa-clipboard-list icono-naranja"></i>
+                    <h4>Procesos</h4>
+                    <p>Gestión profesional.</p>
+                </div>
+                <div class="calidad-item">
+                    <i class="fas fa-shield-alt icono-naranja"></i>
+                    <h4>Seguro</h4>
+                    <p>Cumple normas de seguridad.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="venta" class="catalogo-seccion" style="padding-top: 80px;">
+            <h2 class="titulo-seccion">Maquinaria en Venta</h2>
+            <div class="grid-productos">
+                <div class="card-producto">
+                    <div class="badge-disponibilidad sale">Venta</div>
+                    <img src="cat416.jpeg" alt="Retroexcavadora 416F2">
+                    <div class="info-producto">
+                        <h3>Retroexcavadora 416F2</h3>
+                        <p>Motor de 87 HP | Nueva</p>
+                        <div class="precio-tag">Cotización Especial</div>
+                        <button class="btn-add-cart" data-nombre="Retroexcavadora 416F2" data-desc="Motor de 87 HP | Nueva" data-img="cat416.jpeg">
+                            <i class="fas fa-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                </div>
+                <div class="card-producto">
+                    <div class="badge-disponibilidad sale">Venta</div>
+                    <img src="bobcat.jpeg" alt="Mini Cargador Bobcat S450">
+                    <div class="info-producto">
+                        <h3>Mini Cargador Bobcat</h3>
+                        <p>S450 | Tracción 4x4</p>
+                        <div class="precio-tag">Disponible</div>
+                        <button class="btn-add-cart" data-nombre="Mini Cargador Bobcat" data-desc="S450 | Tracción 4x4" data-img="bobcat.jpeg">
+                            <i class="fas fa-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="renta" class="catalogo-seccion" style="padding-top: 80px;">
+            <h2 class="titulo-seccion">Equipos en Renta</h2>
+            <div class="grid-productos">
+                <div class="card-producto">
+                    <div class="badge-disponibilidad">Renta</div>
+                    <img src="volteo.jpeg" alt="Camión Volteo 7m³">
+                    <div class="info-producto">
+                        <h3>Camión Volteo 7m³</h3>
+                        <p>Acarreo de materiales</p>
+                        <div class="precio-tag">Por Día / Turno</div>
+                        <button class="btn-add-cart" data-nombre="Camión Volteo 7m³" data-desc="Acarreo de materiales" data-img="volteo.jpeg">
+                            <i class="fas fa-plus"></i> Añadir al carrito
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="calidad-control" style="margin-top: 60px;">
+            <div class="grid-gestion-maquinco">
+                <div class="fondo-difuminado" style="padding: 30px;">
+                    <h3 style="color: #ff6600;"><i class="fas fa-user-plus"></i> Alta de Cliente</h3>
+                    <form id="form-cliente" style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                        <input type="text" id="cliente-nombre" placeholder="Empresa / Nombre" class="input-gestion" required>
+                        <input type="email" id="cliente-correo" placeholder="Correo" class="input-gestion" required>
+                        <button type="submit" class="btn-principal full-width">Registrar</button>
+                    </form>
+                </div>
+                <div class="fondo-difuminado" style="padding: 30px;">
+                    <h3 style="color: #ff6600;"><i class="fas fa-poll-h"></i> Encuesta</h3>
+                    <form id="form-encuesta" style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                        <select id="encuesta-val" class="input-gestion">
+                            <option value="5">⭐⭐⭐⭐⭐ Excelente</option>
+                            <option value="4">⭐⭐⭐⭐ Muy Bueno</option>
+                            <option value="3">⭐⭐ Bueno</option>
+                            <option value="1">⭐ Mala</option>
+                        </select>
+                        <button type="submit" class="btn-principal full-width" style="background:white; color:black;">Enviar Encuesta</button>
+                    </form>
+                </div>
+                <div class="fondo-difuminado" style="padding: 30px;">
+                    <h3 style="color: #ff6600;"><i class="fas fa-comment-dots"></i> Califícanos</h3>
+                    <form id="form-comentarios" style="display: flex; flex-direction: column; gap: 10px; margin-top: 20px;">
+                        <textarea id="comentario-texto" placeholder="Comentarios..." class="input-gestion" style="height: 80px; resize: none;" required></textarea>
+                        <button type="submit" class="btn-principal full-width">Enviar Comentarios</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section id="ubicacion" style="margin-top: 80px; margin-bottom: 50px;">
+            <h2 class="titulo-seccion">Nuestra Ubicación en Tuxtla</h2>
+            <div style="width: 100%; height: 400px; border-radius: 15px; overflow: hidden; border: 2px solid #ff6600;">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15281.334149830588!2d-93.116666!3d16.75!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMTbCsDQ1JzAwLjAiTiA5M8KwMDcnMDAuMCJX!5e0!3m2!1ses!2smx!4v1620000000000!5m2!1ses!2smx" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container" style="text-align: center; padding: 40px 20px;">
+            <p style="color: #888;">Tuxtla Gutiérrez, Chiapas | © 2026 Maquinco Tuxtla</p>
+            <p style="font-size: 0.7rem; color: #444; margin-top: 10px;">Desarrollado para Ingeniería de Software</p>
+        </div>
+    </footer>
+
+    <a href="https://wa.me/529612031502" class="btn-whatsapp" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+        <span>WhatsApp</span>
+    </a>
+
+    <script>
+    window.onload = () => {
+        const badge      = document.getElementById('cart-count');
+        const btnVer     = document.getElementById('btn-ver-carrito');
+        const modal      = document.getElementById('modal-carrito');
+        const cerrarBtn  = document.getElementById('cerrar-modal');
+        const listaEl    = document.getElementById('lista-carrito');
+        const accionesEl = document.getElementById('acciones-carrito');
+        const btnVaciar  = document.getElementById('btn-vaciar');
+        const btnCotizar = document.getElementById('btn-cotizar');
+        const buscador   = document.querySelector('.input-busqueda');
+        const tarjetas   = document.querySelectorAll('.card-producto');
+
+        let carrito = [];
+
+        function renderCarrito() {
+            badge.textContent = carrito.length;
+            if (carrito.length === 0) {
+                listaEl.innerHTML = `<div class="carrito-vacio"><i class="fas fa-shopping-cart"></i>Tu carrito está vacío</div>`;
+                accionesEl.style.display = 'none';
+            } else {
+                listaEl.innerHTML = carrito.map((item, i) => `
+                    <div class="item-carrito">
+                        <img src="${item.img}" alt="${item.nombre}">
+                        <div class="item-info">
+                            <h4>${item.nombre}</h4>
+                            <p>${item.desc}</p>
+                        </div>
+                        <button class="btn-eliminar" onclick="eliminarItem(${i})"><i class="fas fa-trash"></i></button>
+                    </div>
+                `).join('');
+                accionesEl.style.display = 'block';
+            }
+        }
+
+        window.eliminarItem = function(i) {
+            carrito.splice(i, 1);
+            renderCarrito();
+        };
+
+        document.querySelectorAll('.btn-add-cart').forEach(boton => {
+            boton.onclick = function(e) {
+                e.preventDefault();
+                carrito.push({ nombre: this.dataset.nombre, desc: this.dataset.desc, img: this.dataset.img });
+                renderCarrito();
+                badge.style.transform = "scale(1.4)";
+                setTimeout(() => badge.style.transform = "scale(1)", 200);
+                const original = this.innerHTML;
+                this.innerHTML = '<i class="fas fa-check"></i> ¡Añadido!';
+                this.classList.add('btn-added');
+                setTimeout(() => { this.innerHTML = original; this.classList.remove('btn-added'); }, 800);
+            };
+        });
+
+        btnVer.onclick    = () => { renderCarrito(); modal.classList.add('activo'); };
+        cerrarBtn.onclick = () => modal.classList.remove('activo');
+        modal.onclick     = (e) => { if (e.target === modal) modal.classList.remove('activo'); };
+        btnVaciar.onclick = () => { carrito = []; renderCarrito(); };
+
+        btnCotizar.onclick = () => {
+            const lista = carrito.map(i => `• ${i.nombre}`).join('\n');
+            const msg = encodeURIComponent(`Hola Maquinco, me interesa cotizar los siguientes equipos:\n\n${lista}`);
+            window.open(`https://wa.me/529612031502?text=${msg}`, '_blank');
+        };
+
+        if (buscador) {
+            buscador.oninput = function() {
+                const term = buscador.value.toLowerCase().trim();
+                tarjetas.forEach(t => { t.style.display = t.innerText.toLowerCase().includes(term) ? "block" : "none"; });
+            };
+        }
+
+        // --- LÓGICA DE PERSISTENCIA (SIN SERVIDOR) ---
+
+        // 1. Registrar Cliente
+        document.getElementById('form-cliente').onsubmit = function(e) {
+            e.preventDefault();
+            const nombre = document.getElementById('cliente-nombre').value;
+            const correo = document.getElementById('cliente-correo').value;
+            const clientes = JSON.parse(localStorage.getItem('clientes-maquinco') || '[]');
+            clientes.push({ nombre, correo, fecha: new Date().toLocaleDateString() });
+            localStorage.setItem('clientes-maquinco', JSON.stringify(clientes));
+            alert(`¡Registro Exitoso!\nCliente: ${nombre} guardado.`);
+            this.reset();
+        };
+
+        // 2. Enviar Encuesta
+        document.getElementById('form-encuesta').onsubmit = function(e) {
+            e.preventDefault();
+            const valor = document.getElementById('encuesta-val').value;
+            const encuestas = JSON.parse(localStorage.getItem('encuestas-maquinco') || '[]');
+            encuestas.push({ valor, fecha: new Date().toLocaleDateString() });
+            localStorage.setItem('encuestas-maquinco', JSON.stringify(encuestas));
+            alert("¡Gracias por calificar!");
+            this.reset();
+        };
+
+        // 3. Enviar Comentarios
+        document.getElementById('form-comentarios').onsubmit = function(e) {
+            e.preventDefault();
+            const texto = document.getElementById('comentario-texto').value;
+            const comentarios = JSON.parse(localStorage.getItem('comentarios-maquinco') || '[]');
+            comentarios.push({ texto, fecha: new Date().toLocaleDateString() });
+            localStorage.setItem('comentarios-maquinco', JSON.stringify(comentarios));
+            alert("Comentario enviado al Administrador.");
+            this.reset();
+        };
+
+        renderCarrito();
+    };
+    </script>
+</body>
+</html>

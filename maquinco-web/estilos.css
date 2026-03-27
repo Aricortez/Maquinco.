@@ -1,0 +1,264 @@
+:root {
+    --naranja-industrial: #ff6600; 
+    --naranja-dark: #cc5200;
+    --negro-absoluto: #000000;
+    --negro-mate: #121212;
+    --gris-card: #1e1e1e;
+    --texto-suave: #b0b0b0;
+}
+
+/* Base */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--negro-mate);
+    color: white;
+    line-height: 1.6;
+    scroll-behavior: smooth;
+}
+
+.container { max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+/* --- BARRA DE NAVEGACIÓN (Buscador y Carrito) --- */
+.busqueda-mini {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+/* El icono de la lupa */
+.busqueda-mini::before {
+    content: '\f002'; 
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    position: absolute;
+    left: 12px;
+    color: var(--naranja-industrial);
+    font-size: 0.9rem;
+    z-index: 5;
+}
+
+.input-busqueda {
+    padding: 10px 15px 10px 35px;
+    background: #1a1a1a;
+    border: 1px solid #333;
+    color: rgb(11, 10, 10);
+    border-radius: 5px;
+    outline: none;
+    width: 180px; /* Tamaño normal */
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    font-size: 0.85rem;
+}
+
+/* Efecto cuando el usuario va a buscar algo */
+.input-busqueda:focus {
+    width: 250px; /* Se estira */
+    border-color: var(--naranja-industrial);
+    box-shadow: 0 0 15px rgba(255, 102, 0, 0.4);
+    background: #000;
+}
+
+#cart-count {
+    background: white;
+    color: var(--naranja-industrial);
+    padding: 2px 6px;
+    border-radius: 50%;
+    font-size: 0.75rem;
+    margin-left: 5px;
+    transition: 0.3s;
+}
+
+/* --- Header --- */
+header {
+    height: 70vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.9)), url('image_8b6a04.png'); 
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+}
+
+.header-content h1 {
+    font-size: clamp(3rem, 10vw, 5rem);
+    margin: 0;
+    color: var(--naranja-industrial);
+    text-shadow: 0 0 20px rgba(255, 102, 0, 0.6);
+}
+
+.btn-principal {
+    display: inline-block;
+    margin-top: 25px;
+    padding: 15px 35px;
+    background: var(--naranja-industrial);
+    color: white;
+    text-decoration: none;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: 0.3s;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+}
+
+.btn-principal:hover { background: var(--naranja-dark); transform: scale(1.05); }
+
+/* Secciones generales */
+.fondo-difuminado {
+    background: linear-gradient(135deg, var(--gris-card) 0%, var(--negro-mate) 100%);
+    padding: 50px;
+    border-radius: 20px;
+    margin: 60px 0;
+    text-align: center;
+    border: 1px solid rgba(255, 102, 0, 0.15);
+}
+
+.calidad-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    margin-top: 40px;
+}
+
+.calidad-item:hover .icono-naranja {
+    transform: scale(1.2) rotate(5deg);
+    filter: drop-shadow(0 0 8px var(--naranja-industrial));
+}
+
+.icono-naranja { font-size: 2.5rem; color: var(--naranja-industrial); transition: 0.3s; }
+
+/* Servicios */
+.grid-servicios {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 60px;
+}
+
+.card-difuminada {
+    background: linear-gradient(to bottom right, #252525, #151515);
+    padding: 40px;
+    border-radius: 15px;
+    text-align: center;
+    transition: 0.4s;
+    border: 1px solid transparent;
+}
+
+.card-difuminada:hover { transform: translateY(-10px); border: 1px solid var(--naranja-industrial); }
+
+.enlace-corto { color: var(--naranja-industrial); text-decoration: none; font-weight: bold; display: block; margin-top: 15px; }
+
+/* CATÁLOGO */
+.catalogo-seccion { padding: 60px 0; }
+.titulo-seccion { text-align: center; color: var(--naranja-industrial); font-size: 2.5rem; margin-bottom: 40px; }
+
+.grid-productos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+}
+
+.card-producto {
+    background: #1a1a1a;
+    border-radius: 12px;
+    overflow: hidden;
+    position: relative;
+    border: 1px solid #333;
+    transition: 0.3s;
+}
+
+.card-producto:hover { border-color: var(--naranja-industrial); }
+
+.badge-disponibilidad {
+    position: absolute; top: 15px; left: 15px;
+    background: var(--naranja-industrial); color: black;
+    padding: 5px 12px; font-weight: bold; font-size: 0.8rem; border-radius: 4px;
+    z-index: 10;
+}
+
+.badge-disponibilidad.sale { background: #ffffff; color: #000000; }
+
+.img-placeholder {
+    height: 200px; background: #252525;
+    display: flex; align-items: center; justify-content: center; font-size: 4rem; color: #333;
+}
+
+.img-placeholder i {
+    color: var(--naranja-industrial);
+    opacity: 0.5;
+    transition: 0.3s;
+}
+
+.card-producto:hover .img-placeholder i {
+    opacity: 1;
+    transform: scale(1.1);
+}
+
+.info-producto { padding: 20px; }
+.precio-tag { color: var(--naranja-industrial); font-size: 1.2rem; font-weight: bold; margin: 10px 0; }
+
+.btn-add-cart {
+    display: block; width: 100%; text-align: center; padding: 12px;
+    background: transparent;
+    border: 1px solid var(--naranja-industrial); color: var(--naranja-industrial);
+    text-decoration: none; border-radius: 5px; transition: 0.3s;
+    cursor: pointer; font-weight: bold;
+}
+
+.btn-add-cart:hover { background: var(--naranja-industrial); color: black; }
+
+/* GESTIÓN EMPRESARIAL */
+.gestion-empresarial {
+    background: rgba(255, 102, 0, 0.03);
+    padding: 60px 0;
+    margin-top: 40px;
+    border-radius: 30px;
+    border: 1px dashed rgba(255, 102, 0, 0.2);
+}
+
+/* FORMULARIOS Y TABLAS */
+.input-gestion {
+    width: 100%;
+    padding: 12px;
+    background: #121212;
+    border: 1px solid #333;
+    color: white;
+    border-radius: 5px;
+    font-family: inherit;
+    box-sizing: border-box;
+    margin-bottom: 10px;
+}
+
+.input-gestion:focus {
+    border-color: var(--naranja-industrial);
+    outline: none;
+    box-shadow: 0 0 5px rgba(255, 102, 0, 0.3);
+}
+
+/* Footer y Otros */
+.btn-whatsapp {
+    position: fixed; bottom: 30px; right: 30px;
+    background: #25d366; color: white; padding: 15px 30px;
+    border-radius: 50px; text-decoration: none; font-weight: bold;
+    display: flex; align-items: center; gap: 12px; z-index: 1000;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+}
+
+footer { 
+    text-align: center; 
+    padding: 40px; 
+    color: var(--texto-suave); 
+    background: var(--negro-absoluto); 
+    border-top: 1px solid #222;
+}
+
+/* Responsivo */
+@media (max-width: 600px) {
+    .header-content h1 { font-size: 2.5rem; }
+    .btn-whatsapp span { display: none; }
+    .fondo-difuminado { padding: 25px; }
+    .input-busqueda:focus { width: 180px; }
+}

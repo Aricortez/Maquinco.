@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Maquinco | Panel de Control</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        /* Pantalla de Bloqueo / Login */
+        #login-overlay {
+            position: fixed;
+            inset: 0;
+            background: #050505;
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .login-card {
+            background: var(--gris-card, #1a1a1a);
+            padding: 40px;
+            border-radius: 12px;
+            border: 1px solid var(--naranja-industrial, #ff6600);
+            text-align: center;
+            width: 100%;
+            max-width: 380px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .input-login {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            background: #000;
+            border: 1px solid #333;
+            color: white;
+            border-radius: 6px;
+            outline: none;
+            transition: 0.3s;
+        }
+        .input-login:focus {
+            border-color: var(--naranja-industrial, #ff6600);
+        }
+        /* Ocultar admin por defecto */
+        #admin-content { display: none; }
+        
+        td { padding: 15px; }
+        .btn-borrar { background:none; border:none; color: #e74c3c; cursor:pointer; font-size: 1.1rem; transition: 0.2s; }
+        .btn-borrar:hover { transform: scale(1.2); }
+    </style>
+</head>
+<body style="background-color: var(--negro-mate, #0a0a0a); color: white;">
+
+    <div id="login-overlay">
+        <div class="login-card">
+            <i class="fas fa-user-shield" style="font-size: 3rem; color: var(--naranja-industrial, #ff6600); margin-bottom: 20px;"></i>
+            <h2 style="color: white; margin: 0 0 10px;">Acceso Administrativo</h2>
+            <p style="color: #666; font-size: 0.85rem; margin-bottom: 20px;">Inicia sesión para gestionar Maquinco</p>
+            
+            <input type="text" id="user-input" class="input-login" placeholder="Usuario">
+            <input type="password" id="pass-input" class="input-login" placeholder="Contraseña">
+            
+            <button onclick="intentarLogin()" class="btn-add-cart" style="width: 100%; border:none; padding:14px; margin-top: 10px; font-weight: bold; cursor: pointer;">
+                ENTRAR AL PANEL
+            </button>
+            <p id="error-msg" style="color: #ff4444; font-size: 0.85rem; margin-top: 15px; display: none;">Credenciales incorrectas</p>
+        </div>
+    </div>
+
+    <div id="admin-content">
+        <nav style="background: var(--negro-absoluto, #000); padding: 15px 0; border-bottom: 1px solid #333;">
+            <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
+                <h1 style="color: var(--naranja-industrial, #ff6600); margin: 0; font-size: 1.5rem;">MAQUINCO ADMIN</h1>
+                <a href="index (1).html" onclick="cerrarSesion()" style="color: var(--texto-suave, #888); text-decoration: none; font-size: 0.9rem;">
+                    <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                </a>
+            </div>
+        </nav>
+
+        <main class="container" style="margin-top: 50px;">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h2 style="color: var(--naranja-industrial, #ff6600); margin: 0;">Gestión de Inventario</h2>
+                <button id="btn-abrir-formulario" class="btn-add-cart" style="padding: 10px 20px; border: none; border-radius: 5px; cursor: pointer;">
+                    <i class="fas fa-plus"></i> Nuevo Producto
+                </button>
+            </div>
+
+            <div id="form-nuevo-producto" style="display: none; background: var(--gris-card, #1a1a1a); padding: 25px; border-radius: 10px; margin-bottom: 30px; border: 1px solid var(--naranja-industrial, #ff6600);">
+                <h3 style="margin-top:0; color: var(--naranja-industrial, #ff6600);">Registrar Nuevo Equipo</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px;">
+                    <input type="text" id="prod-nombre" class="input-gestion" placeholder="Nombre del equipo" style="width: 100%; padding: 10px; background: #121212; border: 1px solid #333; color: white;">
+                    <select id="prod-cat" class="input-gestion" style="width: 100%; padding: 10px; background: #121212; border: 1px solid #333; color: white;">
+                        <option value="Maquinaria Pesada">Maquinaria Pesada</option>
+                        <option value="Equipo Ligero">Equipo Ligero</option>
+                    </select>
+                    <input type="text" id="prod-precio" class="input-gestion" placeholder="Precio (ej: $3,500 / día)" style="width: 100%; padding: 10px; background: #121212; border: 1px solid #333; color: white;">
+                </div>
+                <button id="btn-guardar-prod" class="btn-add-cart" style="margin-top:15px; border:none; padding:10px 30px; width: 200px; cursor: pointer;">
+                    Guardar en Inventario
+                </button>
+            </div>
+
+            <div style="background: var(--gris-card, #1a1a1a); border-radius: 10px; overflow: hidden; border: 1px solid #333; margin-bottom: 50px;">
+                <table style="width: 100%; border-collapse: collapse;" id="tabla-inventario">
+                    <thead style="background: #1a1a1a; color: var(--naranja-industrial, #ff6600);">
+                        <tr>
+                            <th style="padding: 15px; text-align: left;">Producto</th>
+                            <th style="padding: 15px; text-align: left;">Categoría</th>
+                            <th style="padding: 15px; text-align: left;">Precio</th>
+                            <th style="padding: 15px; text-align: center;">Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="cuerpo-tabla"></tbody>
+                </table>
+            </div>
+
+            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; margin-bottom: 50px;">
+                <div style="background: var(--gris-card, #1a1a1a); padding: 20px; border-radius: 10px; border: 1px solid #333;">
+                    <h3 style="color: var(--naranja-industrial, #ff6600); border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 0;">
+                        <i class="fas fa-users"></i> Clientes Registrados
+                    </h3>
+                    <ul id="lista-clientes-admin" style="list-style: none; padding: 0; font-size: 0.9rem; max-height: 250px; overflow-y: auto;"></ul>
+                </div>
+
+                <div style="background: var(--gris-card, #1a1a1a); padding: 20px; border-radius: 10px; border: 1px solid #333; text-align: center;">
+                    <h3 style="color: var(--naranja-industrial, #ff6600); border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 0; text-align: left;">
+                        <i class="fas fa-star"></i> Encuesta
+                    </h3>
+                    <div style="padding: 20px 0;">
+                        <span id="puntaje-admin" style="font-size: 3.5rem; font-weight: bold; color: white; display: block; line-height: 1;">0.0</span>
+                        <div id="estrellas-admin" style="color: #f1c40f; margin: 10px 0; font-size: 1.2rem;"></div>
+                        <p id="total-votos" style="color: var(--texto-suave, #888); margin: 0; font-size: 0.9rem;">Esperando opiniones...</p>
+                    </div>
+                </div>
+
+                <div style="background: var(--gris-card, #1a1a1a); padding: 20px; border-radius: 10px; border: 1px solid #333;">
+                    <h3 style="color: var(--naranja-industrial, #ff6600); border-bottom: 1px solid #333; padding-bottom: 10px; margin-top: 0;">
+                        <i class="fas fa-comment-dots"></i> Feedback Clientes
+                    </h3>
+                    <div id="contenedor-comentarios-admin" style="font-size: 0.85rem; color: var(--texto-suave, #888); font-style: italic; max-height: 250px; overflow-y: auto;"></div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // --- CONFIGURACIÓN DE SEGURIDAD ---
+        const CREDENCIALES = {
+            usuario: "admin",
+            clave: "maquinco2026"
+        };
+
+        function intentarLogin() {
+            const user = document.getElementById('user-input').value;
+            const pass = document.getElementById('pass-input').value;
+            const error = document.getElementById('error-msg');
+
+            if (user === CREDENCIALES.usuario && pass === CREDENCIALES.clave) {
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('admin-content').style.display = 'block';
+                sessionStorage.setItem('maquinco_auth', 'true');
+                iniciarDashboard();
+            } else {
+                error.style.display = 'block';
+                document.getElementById('pass-input').value = "";
+            }
+        }
+
+        function cerrarSesion() {
+            sessionStorage.removeItem('maquinco_auth');
+        }
+
+        // --- LÓGICA DE INVENTARIO ---
+        const inicial = [
+            { nombre: "Excavadora Cat 320", cat: "Maquinaria Pesada", precio: "$3,500 / día" },
+            { nombre: "Retroexcavadora 416F2", cat: "Maquinaria Pesada", precio: "$2,800 / día" }
+        ];
+
+        function cargarInventario() {
+            const data = JSON.parse(localStorage.getItem('inventario_maquinco')) || inicial;
+            const cuerpo = document.getElementById('cuerpo-tabla');
+            cuerpo.innerHTML = data.map((p, i) => `
+                <tr style="border-bottom: 1px solid #333;">
+                    <td>${p.nombre}</td>
+                    <td>${p.cat}</td>
+                    <td style="color:#ff6600; font-weight:bold;">${p.precio}</td>
+                    <td style="text-align:center;"><button class="btn-borrar" onclick="eliminarProducto(${i})"><i class="fas fa-trash"></i></button></td>
+                </tr>
+            `).join('');
+            localStorage.setItem('inventario_maquinco', JSON.stringify(data));
+        }
+
+        window.eliminarProducto = (idx) => {
+            if(confirm('¿Eliminar equipo?')) {
+                let inv = JSON.parse(localStorage.getItem('inventario_maquinco'));
+                inv.splice(idx, 1);
+                localStorage.setItem('inventario_maquinco', JSON.stringify(inv));
+                cargarInventario();
+            }
+        };
+
+        document.getElementById('btn-guardar-prod').onclick = () => {
+            const n = document.getElementById('prod-nombre').value;
+            const c = document.getElementById('prod-cat').value;
+            const p = document.getElementById('prod-precio').value;
+            if(n && p) {
+                let inv = JSON.parse(localStorage.getItem('inventario_maquinco')) || [];
+                inv.unshift({ nombre: n, cat: c, precio: p });
+                localStorage.setItem('inventario_maquinco', JSON.stringify(inv));
+                document.getElementById('prod-nombre').value = "";
+                document.getElementById('prod-precio').value = "";
+                document.getElementById('form-nuevo-producto').style.display = 'none';
+                cargarInventario();
+            }
+        };
+
+        // --- SINCRONIZACIÓN DE DATOS EXTERNOS ---
+        function sincronizar() {
+            const cl = JSON.parse(localStorage.getItem('clientes-maquinco')) || [];
+            document.getElementById('lista-clientes-admin').innerHTML = cl.length ? cl.reverse().map(c => `<li style="margin-bottom:10px; padding:10px; background:rgba(255,102,0,0.05); border-left:3px solid #ff6600; border-radius:4px;"><strong>${c.nombre}</strong><br><small style="color:#888;">${c.correo}</small></li>`).join('') : "<li>Sin clientes</li>";
+
+            const fb = JSON.parse(localStorage.getItem('comentarios-maquinco')) || [];
+            document.getElementById('contenedor-comentarios-admin').innerHTML = fb.length ? fb.reverse().map(f => `<div style="border-bottom:1px solid #222; padding-bottom:8px; margin-bottom:8px;">"${f.texto}"</div>`).join('') : "<p>Sin feedback</p>";
+
+            const en = JSON.parse(localStorage.getItem('encuestas-maquinco')) || [];
+            if(en.length) {
+                const prom = (en.reduce((a, b) => a + parseInt(b.valor), 0) / en.length).toFixed(1);
+                document.getElementById('puntaje-admin').innerText = prom;
+                document.getElementById('total-votos').innerText = `${en.length} opiniones`;
+                document.getElementById('estrellas-admin').innerHTML = Array(5).fill(0).map((_, i) => i < Math.round(prom) ? '<i class="fas fa-star"></i>' : '<i class="far fa-star"></i>').join('');
+            }
+        }
+
+        function iniciarDashboard() {
+            cargarInventario();
+            sincronizar();
+            const btn = document.getElementById('btn-abrir-formulario');
+            btn.onclick = () => {
+                const f = document.getElementById('form-nuevo-producto');
+                f.style.display = f.style.display === 'none' ? 'block' : 'none';
+                btn.innerHTML = f.style.display === 'block' ? '<i class="fas fa-times"></i> Cancelar' : '<i class="fas fa-plus"></i> Nuevo Producto';
+            };
+        }
+
+        window.onload = () => {
+            if (sessionStorage.getItem('maquinco_auth') === 'true') {
+                document.getElementById('login-overlay').style.display = 'none';
+                document.getElementById('admin-content').style.display = 'block';
+                iniciarDashboard();
+            }
+        };
+    </script>
+</body>
+</html>

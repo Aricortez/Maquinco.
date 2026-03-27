@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Maquinco | Admin Login</title>
+    <link rel="stylesheet" href="estilos.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <style>
+        .login-container {
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: radial-gradient(circle, #1a1a1a 0%, #000000 100%);
+            margin: 0;
+        }
+        .login-card {
+            background: var(--gris-card);
+            padding: 40px;
+            border-radius: 15px;
+            border: 1px solid var(--naranja-industrial);
+            width: 100%;
+            max-width: 400px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+        .login-card h2 {
+            color: var(--naranja-industrial);
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+        }
+        .field-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 0.8rem;
+            color: var(--texto-suave);
+        }
+    </style>
+</head>
+<body class="login-container">
+    <div class="login-card">
+        <h2>
+            <i class="fas fa-lock"></i> Panel Administrativo
+        </h2>
+        
+        <form action="dashboard.html" method="GET">
+            <div class="field-group">
+                <label>Usuario</label>
+                <input type="text" class="input-gestion" placeholder="Ej. admin_maquinco" required>
+            </div>
+            
+            <div class="field-group" style="margin-bottom: 30px;">
+                <label>Contraseña</label>
+                <input type="password" class="input-gestion" placeholder="••••••••" required>
+            </div>
+            
+            <button type="submit" class="btn-principal" style="width: 100%; border: none; cursor: pointer;">
+                Ingresar al Sistema
+            </button>
+        </form>
+
+        <p style="text-align: center; margin-top: 20px;">
+            <a href="index (1).html" style="color: var(--texto-suave); text-decoration: none; font-size: 0.8rem; opacity: 0.7;">
+                <i class="fas fa-arrow-left"></i> Volver al inicio
+            </a>
+        </p>
+    </div>
+</body>
+</html>
